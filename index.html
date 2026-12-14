@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matemática do Ensino Fundamental: conteúdos, explicações, exemplos e exercícios com o Professor Márcio Alves.">
+<title>Matemática Fundamental | Professor Márcio Alves</title>
+<style>
+:root{--azul:#083b72;--azul2:#0d5da8;--verde:#c9f2d4;--verde2:#e9faee;--texto:#183047;--fundo:#f4f8fb;--branco:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.6}
+header{background:linear-gradient(120deg,var(--azul),var(--azul2));color:white;padding:34px 18px 28px;text-align:center}
+header .school{font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;color:#d8fbe2;font-weight:bold}
+header h1{font-size:clamp(1.8rem,5vw,3rem);margin:8px 0}
+header p{margin:5px auto;max-width:760px}
+header .teacher{display:inline-block;background:var(--verde);color:var(--azul);font-weight:bold;padding:8px 18px;border-radius:30px;margin-top:12px}
+nav{position:sticky;top:0;z-index:10;background:#e2f7e8;border-bottom:3px solid #8bd6a1;box-shadow:0 3px 12px #082d501c}
+.navinner{max-width:1180px;margin:auto;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px}
+nav a{color:#07396d;font-weight:800;text-decoration:none;padding:9px 13px;border-radius:8px}
+nav a:hover,nav a:focus{background:var(--azul);color:white}
+main{max-width:1180px;margin:26px auto;padding:0 16px}
+.hero{background:white;border-left:6px solid #69c987;padding:22px;border-radius:14px;box-shadow:0 4px 18px #12324a0d}
+.hero h2{color:var(--azul);margin-top:0}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+input,select{font-size:1rem;padding:12px;border:2px solid #b7d9c1;border-radius:9px;background:white;color:var(--texto)}
+input{flex:1;min-width:220px}
+select{min-width:190px}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+aside{background:#e5f8eb;border-radius:14px;padding:16px;position:sticky;top:94px}
+aside h3{margin:0 0 10px;color:var(--azul)}
+.gradebtn{display:block;width:100%;text-align:left;border:0;background:transparent;color:#083b72;font-weight:800;padding:10px;border-radius:8px;cursor:pointer;font-size:1rem}
+.gradebtn:hover,.gradebtn.active{background:var(--azul);color:white}
+.contenthead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.contenthead h2{color:var(--azul);margin:0}
+.count{background:var(--verde);color:#07552a;padding:5px 10px;border-radius:20px;font-weight:bold;font-size:.85rem}
+.topic{background:white;border:1px solid #dce9e1;border-radius:12px;margin:13px 0;overflow:hidden;box-shadow:0 3px 12px #102e4408}
+.topic summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:800;color:#07447e;font-size:1.04rem;display:flex;justify-content:space-between;gap:12px}
+.topic summary::-webkit-details-marker{display:none}
+.topic summary:after{content:"＋";color:#18834a;font-size:1.2rem}
+.topic[open] summary:after{content:"−"}
+.topicbody{padding:0 18px 18px;border-top:1px solid #e5eee8}
+.topicbody h4{color:#08713d;margin:15px 0 5px}
+.example{background:#eef8ff;border-left:4px solid #3d8bc9;padding:12px;border-radius:7px}
+.exercise{background:var(--verde2);border-left:4px solid #55b879;padding:12px;border-radius:7px}
+.answer{margin-top:8px;border:0;background:var(--azul);color:white;border-radius:7px;padding:8px 12px;font-weight:bold;cursor:pointer}
+.answer:hover{background:#0c659e}
+.solution{display:none;margin-top:8px;font-weight:bold;color:#07552a}
+footer{margin-top:36px;background:var(--azul);color:white;text-align:center;padding:26px 16px}
+footer a{color:#d4f9df;font-weight:bold}
+.small{font-size:.9rem;color:#526a7d}
+.empty{padding:20px;background:white;border-radius:10px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{position:static}.gradebtn{display:inline-block;width:auto}nav{position:static}.navinner{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header id="inicio">
+  <div class="school">Colégio Estadual José Luiz Gori</div>
+  <h1>Matemática Fundamental</h1>
+  <p>Ensino Fundamental • Ensino Médio</p>
+  <div class="teacher">Professor Márcio Alves</div>
+  <p>Mandaguari – Paraná</p>
+</header>
+<nav aria-label="Menu principal"><div class="navinner">
+  <a href="#inicio">INÍCIO</a><a href="#conteudos">CONTEÚDOS</a><a href="#orientacoes">COMO ESTUDAR</a><a href="#contato">CONTATO</a>
+</div></nav>
+<main>
+<section class="hero">
+<h2>Aprenda Matemática passo a passo!</h2>
+<p>Escolha seu ano escolar e encontre conteúdos organizados para estudar no seu ritmo. Cada tópico apresenta uma explicação, um exemplo resolvido e uma atividade para praticar. Abra os assuntos clicando no título.</p>
+<p class="small">Material de apoio pedagógico organizado por ano escolar. A seleção contempla os principais objetos de conhecimento do 6º ao 9º ano e pode ser ampliada conforme o planejamento da turma.</p>
+</section>
+<div class="toolbar" id="conteudos">
+<input id="busca" type="search" placeholder="🔎 Pesquisar conteúdo (ex.: frações, porcentagem, área)...">
+<select id="filtro"><option value="todos">Todos os anos</option><option value="6º ano">6º ano</option><option value="7º ano">7º ano</option><option value="8º ano">8º ano</option><option value="9º ano">9º ano</option></select>
+</div>
+<div class="layout">
+<aside><h3>📚 MENU DE ESTUDOS</h3>
+<button class="gradebtn active" data-grade="todos">Todos os conteúdos</button>
+<button class="gradebtn" data-grade="6º ano">6º ANO</button>
+<button class="gradebtn" data-grade="7º ano">7º ANO</button>
+<button class="gradebtn" data-grade="8º ano">8º ANO</button>
+<button class="gradebtn" data-grade="9º ano">9º ANO</button>
+<p class="small">Selecione o ano para visualizar os assuntos correspondentes.</p>
+</aside>
+<section>
+<div class="contenthead"><h2 id="tituloLista">Conteúdos de Matemática</h2><span class="count" id="contador">0 conteúdos</span></div>
+<div id="lista"></div>
+</section>
+</div>
+<section class="hero" id="orientacoes" style="margin-top:25px">
+<h2>Como estudar neste site</h2>
+<ol><li>Selecione seu ano escolar no menu.</li><li>Escolha um conteúdo e leia a explicação com atenção.</li><li>Acompanhe o exemplo resolvido no caderno.</li><li>Resolva o exercício antes de abrir a resposta.</li><li>Se errar, volte à explicação e tente novamente.</li></ol>
+</section>
+</main>
+<footer id="contato">
+<strong>Professor Márcio Alves | Matemática</strong><br>
+Colégio Estadual José Luiz Gori – Ensino Fundamental e Médio<br>
+Mandaguari – Paraná<br>
+<a href="tel:+5544999824891">Telefone/WhatsApp: (44) 99982-4891</a>
+<p class="small" style="color:#d8e9f4">Estudar, praticar e aprender: um passo de cada vez.</p>
+</footer>
+
+<script>
+const conteudos = [
+{g:"6º ano",t:"Sistema de numeração decimal",e:"O sistema decimal usa dez algarismos (0 a 9). O valor de cada algarismo depende da posição: unidade, dezena, centena, unidade de milhar etc.",ex:"No número 3.482: 3 = 3.000; 4 = 400; 8 = 80; 2 = 2.",q:"No número 6.735, qual é o valor posicional do algarismo 7?",a:"700 (7 centenas)."},
+{g:"6º ano",t:"Leitura, escrita e comparação de números naturais",e:"Números naturais são usados para contar. Para comparar, observe primeiro a quantidade de algarismos; se for igual, compare da esquerda para a direita.",ex:"4.208 é maior que 4.082, pois na ordem das centenas temos 2 > 0.",q:"Qual é o maior: 8.091 ou 8.109?",a:"8.109."},
+{g:"6º ano",t:"Adição e subtração de números naturais",e:"Na adição juntamos quantidades. Na subtração calculamos a diferença. Organize unidades com unidades, dezenas com dezenas e assim por diante.",ex:"245 + 138 = 383. Já 500 − 275 = 225.",q:"Calcule: 368 + 257.",a:"625."},
+{g:"6º ano",t:"Multiplicação e divisão de números naturais",e:"Multiplicar é adicionar parcelas iguais. Dividir é repartir em partes iguais ou descobrir quantos grupos cabem em uma quantidade.",ex:"24 × 3 = 72. 84 ÷ 4 = 21.",q:"Uma caixa tem 18 lápis. Quantos lápis há em 5 caixas?",a:"18 × 5 = 90 lápis."},
+{g:"6º ano",t:"Expressões numéricas",e:"Resolva primeiro parênteses, depois multiplicações e divisões, e por último adições e subtrações, respeitando a ordem da esquerda para a direita quando houver mesma prioridade.",ex:"8 + 3 × 4 = 8 + 12 = 20.",q:"Calcule: (15 − 3) ÷ 2 + 4.",a:"12 ÷ 2 + 4 = 6 + 4 = 10."},
+{g:"6º ano",t:"Múltiplos e divisores",e:"Múltiplos são resultados da multiplicação de um número por naturais. Um número é divisor de outro quando a divisão é exata.",ex:"Múltiplos de 4: 0, 4, 8, 12, 16... Divisores de 12: 1, 2, 3, 4, 6 e 12.",q:"O número 5 é divisor de 35? Justifique.",a:"Sim. 35 ÷ 5 = 7, divisão exata."},
+{g:"6º ano",t:"Números primos e compostos",e:"Número primo tem exatamente dois divisores naturais: 1 e ele mesmo. Número composto tem mais de dois divisores.",ex:"7 é primo. 12 é composto, pois pode ser dividido por 1, 2, 3, 4, 6 e 12.",q:"O número 13 é primo ou composto?",a:"Primo: seus únicos divisores naturais são 1 e 13."},
+{g:"6º ano",t:"Frações: significado e representação",e:"A fração representa partes de um todo dividido em partes iguais. O numerador indica quantas partes são consideradas; o denominador indica em quantas partes o todo foi dividido.",ex:"3/4 significa três partes de um total de quatro partes iguais.",q:"Em 2/5, qual é o numerador e qual é o denominador?",a:"Numerador 2; denominador 5."},
+{g:"6º ano",t:"Frações equivalentes e simplificação",e:"Frações equivalentes representam a mesma quantidade. Multiplique ou divida numerador e denominador pelo mesmo número diferente de zero.",ex:"2/4 = 1/2, dividindo os dois termos por 2.",q:"Simplifique a fração 6/9.",a:"2/3, dividindo numerador e denominador por 3."},
+{g:"6º ano",t:"Números decimais e sistema monetário",e:"Números decimais possuem parte inteira e parte decimal, separadas por vírgula. São usados em medidas e valores monetários.",ex:"R$ 12,50 + R$ 3,25 = R$ 15,75.",q:"Calcule: 7,80 + 2,35.",a:"10,15."},
+{g:"6º ano",t:"Porcentagem no cotidiano",e:"Porcentagem significa uma parte de cada 100. Para calcular x%, transforme em fração sobre 100 ou multiplique o valor por x/100.",ex:"10% de 80 = 0,10 × 80 = 8.",q:"Quanto é 25% de 200?",a:"50."},
+{g:"6º ano",t:"Ângulos e instrumentos de medida",e:"Ângulo é a abertura entre duas semirretas com a mesma origem. Pode ser agudo (menor que 90°), reto (90°), obtuso (entre 90° e 180°) ou raso (180°).",ex:"Um canto de uma folha mede aproximadamente 90°, portanto é um ângulo reto.",q:"Um ângulo de 120° é agudo, reto ou obtuso?",a:"Obtuso."},
+{g:"6º ano",t:"Polígonos e figuras geométricas planas",e:"Polígonos são figuras planas fechadas formadas por segmentos de reta. Triângulos têm 3 lados; quadriláteros, 4; pentágonos, 5.",ex:"Um retângulo é um quadrilátero com quatro ângulos retos.",q:"Como se chama um polígono de 6 lados?",a:"Hexágono."},
+{g:"6º ano",t:"Perímetro e área de retângulos e quadrados",e:"Perímetro é a soma dos lados. Área mede a superfície ocupada. No retângulo: A = base × altura. No quadrado: A = lado × lado.",ex:"Retângulo de 8 cm por 3 cm: perímetro = 22 cm; área = 24 cm².",q:"Um quadrado tem lado de 5 cm. Qual é sua área?",a:"25 cm²."},
+{g:"6º ano",t:"Unidades de comprimento, massa, capacidade e tempo",e:"As unidades padronizam medidas. Comprimento: mm, cm, m, km. Massa: mg, g, kg. Capacidade: mL e L. Tempo: segundos, minutos e horas.",ex:"2 m = 200 cm. 1,5 L = 1.500 mL.",q:"Quantos centímetros há em 3 metros?",a:"300 cm."},
+{g:"6º ano",t:"Plano cartesiano e localização",e:"No plano cartesiano, um ponto é indicado por um par ordenado (x,y). Primeiro localizamos o eixo horizontal x e depois o vertical y.",ex:"O ponto (3,2) fica 3 unidades à direita e 2 unidades acima da origem.",q:"No ponto (4,5), qual é a coordenada vertical?",a:"5."},
+
+{g:"7º ano",t:"Números inteiros e reta numérica",e:"Os inteiros incluem negativos, zero e positivos. Na reta, números à direita são maiores; números à esquerda são menores.",ex:"−2 é maior que −5, pois está mais à direita na reta.",q:"Qual é maior: −3 ou −8?",a:"−3."},
+{g:"7º ano",t:"Adição e subtração de números inteiros",e:"Na adição de sinais iguais, somamos os módulos e mantemos o sinal. Com sinais diferentes, subtraímos os módulos e mantemos o sinal do maior módulo.",ex:"−7 + 3 = −4.  −5 − 4 = −9.",q:"Calcule: −9 + 14.",a:"5."},
+{g:"7º ano",t:"Multiplicação e divisão de números inteiros",e:"Sinais iguais produzem resultado positivo; sinais diferentes produzem resultado negativo. A regra vale para multiplicação e divisão.",ex:"(−6) × 4 = −24; (−20) ÷ (−5) = 4.",q:"Calcule: (−7) × (−3).",a:"21."},
+{g:"7º ano",t:"Frações: operações",e:"Para somar ou subtrair frações com denominadores iguais, opere os numeradores. Com denominadores diferentes, encontre um denominador comum. Na multiplicação, multiplique numeradores e denominadores.",ex:"1/4 + 2/4 = 3/4. 1/2 × 2/3 = 2/6 = 1/3.",q:"Calcule: 2/5 + 1/5.",a:"3/5."},
+{g:"7º ano",t:"Números racionais e representação decimal",e:"Racionais podem ser escritos como fração de inteiros com denominador diferente de zero. Sua representação decimal pode ser exata ou periódica.",ex:"1/4 = 0,25 e 1/3 = 0,333... (dízima periódica).",q:"Escreva 3/10 na forma decimal.",a:"0,3."},
+{g:"7º ano",t:"Razão e proporção",e:"Razão é uma comparação por divisão. Proporção é a igualdade entre duas razões. Em uma proporção a/b = c/d, podemos usar o produto cruzado.",ex:"2/3 = 4/6, pois 2 × 6 = 3 × 4 = 12.",q:"As razões 3/5 e 6/10 formam uma proporção?",a:"Sim, pois 3 × 10 = 5 × 6 = 30."},
+{g:"7º ano",t:"Regra de três simples",e:"A regra de três resolve problemas com duas grandezas proporcionais. Identifique se a relação é direta (aumentam juntas) ou inversa (uma aumenta e a outra diminui).",ex:"2 cadernos custam R$ 10. 4 cadernos custam R$ 20 (proporção direta).",q:"Se 3 kg custam R$ 18, quanto custam 5 kg pelo mesmo preço por kg?",a:"R$ 30."},
+{g:"7º ano",t:"Porcentagem, acréscimos e descontos",e:"Para calcular desconto ou acréscimo percentual, calcule a porcentagem do valor inicial e subtraia ou some o resultado.",ex:"Produto de R$ 100 com 15% de desconto: desconto de R$ 15; preço final R$ 85.",q:"Uma compra de R$ 80 recebe 10% de desconto. Qual o preço final?",a:"R$ 72."},
+{g:"7º ano",t:"Expressões algébricas e valor numérico",e:"Expressões algébricas usam letras para representar números. Para encontrar o valor numérico, substitua a letra pelo valor informado e calcule.",ex:"Se x = 3, então 2x + 5 = 2 × 3 + 5 = 11.",q:"Calcule 3a − 2 para a = 4.",a:"10."},
+{g:"7º ano",t:"Equações do primeiro grau",e:"Equação é uma igualdade com uma incógnita. Para resolver, mantenha a igualdade e isole a incógnita usando operações inversas.",ex:"x + 7 = 12 → x = 12 − 7 → x = 5.",q:"Resolva: 2x = 18.",a:"x = 9."},
+{g:"7º ano",t:"Ângulos: relações e paralelas",e:"Ângulos complementares somam 90°; suplementares somam 180°. Em retas paralelas cortadas por uma transversal, há relações entre ângulos correspondentes e alternos.",ex:"O suplemento de 65° é 115°, pois 180° − 65° = 115°.",q:"Qual é o complemento de 35°?",a:"55°."},
+{g:"7º ano",t:"Triângulos: classificação e propriedades",e:"Triângulos podem ser classificados pelos lados (equilátero, isósceles, escaleno) e pelos ângulos (acutângulo, retângulo, obtusângulo). A soma dos ângulos internos é 180°.",ex:"Se dois ângulos medem 50° e 60°, o terceiro mede 70°.",q:"Dois ângulos de um triângulo medem 90° e 35°. Quanto mede o terceiro?",a:"55°."},
+{g:"7º ano",t:"Circunferência e círculo",e:"Circunferência é a linha curva fechada cujos pontos estão à mesma distância do centro. Círculo é a região interna. Diâmetro é o dobro do raio.",ex:"Se o raio mede 4 cm, o diâmetro mede 8 cm.",q:"Qual é o raio de uma circunferência com diâmetro de 14 cm?",a:"7 cm."},
+{g:"7º ano",t:"Área de figuras planas",e:"Área mede a superfície. Retângulo: base × altura. Triângulo: (base × altura)/2. Paralelogramo: base × altura.",ex:"Triângulo com base 10 cm e altura 6 cm: área = 30 cm².",q:"Calcule a área de um retângulo de 9 cm por 4 cm.",a:"36 cm²."},
+{g:"7º ano",t:"Média aritmética",e:"A média aritmética é a soma dos valores dividida pela quantidade de valores.",ex:"Média de 6, 8 e 10: (6 + 8 + 10) ÷ 3 = 8.",q:"Qual é a média de 5, 7, 8 e 10?",a:"7,5."},
+{g:"7º ano",t:"Probabilidade e pesquisa estatística",e:"Probabilidade de um evento em casos igualmente possíveis é número de resultados favoráveis dividido pelo total de resultados. Estatística organiza e interpreta dados.",ex:"Em um dado comum, a chance de sair 6 é 1/6.",q:"Ao lançar uma moeda justa, qual a probabilidade de sair cara?",a:"1/2 ou 50%."},
+
+{g:"8º ano",t:"Potenciação e propriedades",e:"Potenciação representa multiplicações de fatores iguais. Em aⁿ, a é a base e n é o expoente. Produto de potências de mesma base: somamos expoentes.",ex:"2³ = 2 × 2 × 2 = 8.  2² × 2³ = 2⁵ = 32.",q:"Calcule 3⁴.",a:"81."},
+{g:"8º ano",t:"Radiciação e raiz quadrada",e:"A raiz quadrada de um número não negativo é o valor que, multiplicado por si mesmo, resulta nesse número.",ex:"√49 = 7, pois 7 × 7 = 49.",q:"Calcule √144.",a:"12."},
+{g:"8º ano",t:"Notação científica",e:"É uma forma de escrever números muito grandes ou muito pequenos como a × 10ⁿ, com 1 ≤ |a| < 10.",ex:"450.000 = 4,5 × 10⁵.",q:"Escreva 32.000 em notação científica.",a:"3,2 × 10⁴."},
+{g:"8º ano",t:"Dízimas periódicas e fração geratriz",e:"Dízima periódica é um decimal infinito com repetição de algarismos. A fração geratriz representa essa dízima como número racional.",ex:"0,333... = 1/3.",q:"A dízima 0,5 (decimal exato) corresponde a qual fração simplificada?",a:"1/2."},
+{g:"8º ano",t:"Porcentagens e juros simples",e:"Juro simples é calculado sempre sobre o capital inicial. Fórmula: J = C × i × t, com taxa i e tempo t na mesma unidade.",ex:"R$ 500 a 2% ao mês por 3 meses: J = 500 × 0,02 × 3 = R$ 30.",q:"Calcule o juro simples de R$ 200 a 5% ao mês durante 2 meses.",a:"J = 200 × 0,05 × 2 = R$ 20."},
+{g:"8º ano",t:"Dízimas, números irracionais e reais",e:"Números racionais podem ser escritos como fração. Irracionais têm decimal infinito não periódico, como √2 e π. Os reais reúnem racionais e irracionais.",ex:"0,75 é racional (3/4); π é irracional.",q:"O número √9 é racional ou irracional?",a:"Racional, pois √9 = 3."},
+{g:"8º ano",t:"Valor numérico e operações com polinômios",e:"Monômios têm um termo; polinômios são somas algébricas de monômios. Somamos termos semelhantes, que têm a mesma parte literal e os mesmos expoentes.",ex:"3x + 2x − 4 = 5x − 4.",q:"Simplifique: 7a − 2a + 3.",a:"5a + 3."},
+{g:"8º ano",t:"Equação do primeiro grau com uma incógnita",e:"Para resolver, reúna os termos com incógnita em um lado e os números no outro, realizando operações equivalentes nos dois membros.",ex:"3x − 4 = 11 → 3x = 15 → x = 5.",q:"Resolva: 4x + 6 = 22.",a:"x = 4."},
+{g:"8º ano",t:"Sistemas de equações do primeiro grau",e:"Um sistema reúne duas ou mais equações. A solução é o conjunto de valores que satisfaz todas elas. Podemos usar substituição ou adição.",ex:"x + y = 7 e x − y = 1. Somando: 2x = 8, então x = 4 e y = 3.",q:"Se x + y = 10 e x = 6, quanto vale y?",a:"y = 4."},
+{g:"8º ano",t:"Proporcionalidade direta e inversa",e:"Duas grandezas são diretamente proporcionais quando a razão entre elas é constante. São inversamente proporcionais quando o produto entre elas é constante.",ex:"Dobrar a quantidade de itens dobra o preço se o preço unitário não mudar.",q:"Se 2 trabalhadores fazem um serviço em 12 dias, em quantos dias 4 trabalhadores fariam o mesmo serviço, com produtividade igual?",a:"6 dias (proporcionalidade inversa)."},
+{g:"8º ano",t:"Ângulos, paralelismo e transversal",e:"Retas paralelas não se cruzam. Quando uma transversal corta paralelas, ângulos correspondentes e alternos internos são congruentes; colaterais internos são suplementares.",ex:"Se um ângulo correspondente mede 72°, o outro também mede 72°.",q:"Um ângulo colateral interno mede 110°. Quanto mede o outro?",a:"70°."},
+{g:"8º ano",t:"Polígonos e soma dos ângulos internos",e:"A soma dos ângulos internos de um polígono de n lados é S = (n − 2) × 180°.",ex:"Quadrilátero: (4 − 2) × 180° = 360°.",q:"Qual é a soma dos ângulos internos de um pentágono?",a:"540°."},
+{g:"8º ano",t:"Quadriláteros: propriedades",e:"Paralelogramos têm lados opostos paralelos. Retângulos têm quatro ângulos retos; losangos têm quatro lados iguais; quadrados reúnem as duas propriedades.",ex:"Todo quadrado é retângulo e losango, mas nem todo retângulo é quadrado.",q:"Quantos ângulos retos tem um retângulo?",a:"Quatro."},
+{g:"8º ano",t:"Teorema de Pitágoras",e:"Em um triângulo retângulo, o quadrado da hipotenusa é igual à soma dos quadrados dos catetos: a² = b² + c².",ex:"Catetos 3 e 4: hipotenusa = √(9 + 16) = 5.",q:"Um triângulo retângulo tem catetos 6 e 8. Qual é a hipotenusa?",a:"10."},
+{g:"8º ano",t:"Área do círculo e comprimento da circunferência",e:"Área do círculo: A = πr². Comprimento da circunferência: C = 2πr. Use π aproximadamente igual a 3,14 quando necessário.",ex:"Raio 2 cm: A ≈ 3,14 × 4 = 12,56 cm².",q:"Qual é o comprimento aproximado de uma circunferência de raio 5 cm?",a:"C ≈ 2 × 3,14 × 5 = 31,4 cm."},
+{g:"8º ano",t:"Volume de blocos retangulares",e:"Volume mede o espaço ocupado por um sólido. Para um bloco retangular: V = comprimento × largura × altura.",ex:"Caixa de 4 cm × 3 cm × 2 cm: V = 24 cm³.",q:"Calcule o volume de um bloco de 5 cm × 2 cm × 3 cm.",a:"30 cm³."},
+{g:"8º ano",t:"Estatística: tabelas, gráficos e média",e:"Tabelas e gráficos organizam dados. Média é a soma dividida pela quantidade; mediana é o valor central dos dados ordenados; moda é o valor mais frequente.",ex:"Dados 2, 3, 3, 8: moda = 3; média = 4.",q:"Nos dados 4, 6, 6, 9, qual é a moda?",a:"6."},
+{g:"8º ano",t:"Princípio multiplicativo e probabilidade",e:"Se uma escolha pode ser feita de m maneiras e outra de n maneiras, juntas podem ser feitas de m × n maneiras. Probabilidade compara casos favoráveis com possíveis.",ex:"3 camisetas e 2 calças formam 3 × 2 = 6 combinações.",q:"Uma senha tem 2 algarismos, cada posição pode ser 0 ou 1. Quantas senhas existem?",a:"4 senhas: 00, 01, 10 e 11."},
+
+{g:"9º ano",t:"Potências com expoentes inteiros e raízes",e:"Potências com expoente negativo representam o inverso: a⁻ⁿ = 1/aⁿ, para a diferente de zero. A raiz é a operação inversa da potência.",ex:"2⁻³ = 1/2³ = 1/8.",q:"Calcule 5⁻².",a:"1/25."},
+{g:"9º ano",t:"Radicais: simplificação e operações",e:"Simplificamos radicais retirando fatores que formam potências perfeitas. Só somamos ou subtraímos radicais semelhantes.",ex:"√50 = √(25 × 2) = 5√2.",q:"Simplifique √72.",a:"6√2, pois 72 = 36 × 2."},
+{g:"9º ano",t:"Notação científica e ordem de grandeza",e:"Escreva o número como a × 10ⁿ, deslocando a vírgula até obter um número entre 1 e 10 em módulo.",ex:"0,00045 = 4,5 × 10⁻⁴.",q:"Escreva 7.200.000 em notação científica.",a:"7,2 × 10⁶."},
+{g:"9º ano",t:"Produtos notáveis",e:"Produtos notáveis são multiplicações algébricas com padrões: (a+b)² = a² + 2ab + b²; (a−b)² = a² − 2ab + b²; (a+b)(a−b) = a² − b².",ex:"(x + 3)² = x² + 6x + 9.",q:"Desenvolva (x − 2)².",a:"x² − 4x + 4."},
+{g:"9º ano",t:"Fatoração de expressões algébricas",e:"Fatorar é escrever uma expressão como produto. Técnicas comuns: fator comum, agrupamento, diferença de quadrados e trinômio quadrado perfeito.",ex:"6x + 12 = 6(x + 2).",q:"Coloque o fator comum em evidência: 5x + 15.",a:"5(x + 3)."},
+{g:"9º ano",t:"Equação do segundo grau",e:"Equações do tipo ax² + bx + c = 0, com a diferente de zero, podem ser resolvidas pela fórmula de Bhaskara: x = (−b ± √Δ)/(2a), Δ = b² − 4ac.",ex:"x² − 5x + 6 = 0. Δ = 25 − 24 = 1; raízes 2 e 3.",q:"Na equação x² − 9 = 0, quais são as raízes?",a:"x = 3 e x = −3."},
+{g:"9º ano",t:"Função: conceito e representação",e:"Função relaciona cada valor de entrada x a exatamente um valor de saída y. O gráfico de uma função do 1º grau é uma reta.",ex:"Em y = 2x + 1, para x = 3 temos y = 7.",q:"Na função y = 3x, quanto vale y quando x = 4?",a:"12."},
+{g:"9º ano",t:"Função afim e função quadrática",e:"Função afim tem forma f(x)=ax+b. Função quadrática tem forma f(x)=ax²+bx+c e seu gráfico é uma parábola.",ex:"f(x)=2x−4 é afim; g(x)=x²−3 é quadrática.",q:"A função f(x)=5x+2 é de qual tipo?",a:"Função afim (1º grau)."},
+{g:"9º ano",t:"Razão, proporção e semelhança de figuras",e:"Figuras semelhantes têm ângulos correspondentes iguais e lados correspondentes proporcionais. A razão de semelhança compara medidas correspondentes.",ex:"Um desenho em escala 1:100 representa 1 cm para cada 100 cm reais.",q:"Em uma escala 1:50, 2 cm no desenho representam quantos centímetros reais?",a:"100 cm (1 metro)."},
+{g:"9º ano",t:"Teorema de Tales",e:"Feixes de retas paralelas cortados por transversais determinam segmentos proporcionais.",ex:"Se os segmentos correspondentes são 2 e 4 em uma transversal, e 3 e x na outra: 2/4 = 3/x, então x = 6.",q:"Resolva a proporção 3/6 = 4/x.",a:"x = 8."},
+{g:"9º ano",t:"Relações métricas no triângulo retângulo",e:"Além de Pitágoras, as projeções dos catetos na hipotenusa permitem relações como cateto² = hipotenusa × projeção correspondente.",ex:"Se a hipotenusa mede 25 e a projeção de um cateto mede 9, esse cateto mede √225 = 15.",q:"Um cateto tem projeção 4 e a hipotenusa mede 16. Quanto mede o cateto?",a:"√(16 × 4) = 8."},
+{g:"9º ano",t:"Trigonometria no triângulo retângulo",e:"Seno = cateto oposto/hipotenusa; cosseno = cateto adjacente/hipotenusa; tangente = cateto oposto/cateto adjacente.",ex:"Em triângulo 3-4-5, para o ângulo oposto ao lado 3: seno = 3/5.",q:"Em um triângulo retângulo, o cateto oposto mede 6 e a hipotenusa 10. Qual é o seno do ângulo?",a:"6/10 = 0,6."},
+{g:"9º ano",t:"Circunferência: arcos e ângulos",e:"Ângulo central tem vértice no centro e mede o mesmo que o arco correspondente. O ângulo inscrito mede a metade do arco que intercepta.",ex:"Se o arco mede 100°, o ângulo inscrito correspondente mede 50°.",q:"Um ângulo inscrito intercepta um arco de 80°. Quanto mede o ângulo?",a:"40°."},
+{g:"9º ano",t:"Áreas e volumes de sólidos",e:"Prismas e cilindros: volume = área da base × altura. No cilindro, V = πr²h. Área total depende da soma das áreas das faces.",ex:"Cilindro com r=2 cm e h=5 cm: V = 20π cm³.",q:"Calcule o volume de um cilindro de raio 1 cm e altura 7 cm.",a:"7π cm³ (aproximadamente 21,98 cm³)."},
+{g:"9º ano",t:"Porcentagem, juros e educação financeira",e:"Porcentagem compara uma parte com 100. Juros compostos são calculados sobre o montante acumulado: M = C(1+i)ᵗ.",ex:"R$ 100 a 10% por 2 períodos: M = 100 × 1,1² = R$ 121.",q:"R$ 200 aplicados a 10% em um período, a juros compostos, resultam em quanto?",a:"R$ 220."},
+{g:"9º ano",t:"Estatística: média, mediana, moda e amplitude",e:"Média: soma/quantidade. Mediana: termo central após ordenar. Moda: valor mais frequente. Amplitude: maior menos menor valor.",ex:"Dados 2, 4, 4, 8: média 4,5; mediana 4; moda 4; amplitude 6.",q:"Nos dados 3, 5, 7, 9, qual é a mediana?",a:"6 (média dos dois valores centrais: 5 e 7)."},
+{g:"9º ano",t:"Probabilidade de eventos",e:"A probabilidade de um evento em espaço amostral equiprovável é P(A)=casos favoráveis/casos possíveis. A probabilidade varia de 0 a 1.",ex:"Em um dado, chance de número par = 3/6 = 1/2 = 50%.",q:"Em uma urna com 3 bolas vermelhas e 2 azuis, qual a probabilidade de retirar uma azul?",a:"2/5 ou 40%."}
+];
+
+const lista=document.getElementById('lista'), busca=document.getElementById('busca'), filtro=document.getElementById('filtro'), contador=document.getElementById('contador'), titulo=document.getElementById('tituloLista');
+let anoAtivo='todos';
+function render(){
+ const termo=busca.value.trim().toLocaleLowerCase('pt-BR');
+ const ano=filtro.value==='todos'?anoAtivo:filtro.value;
+ const itens=conteudos.filter(c=>(ano==='todos'||c.g===ano)&&(`${c.g} ${c.t} ${c.e} ${c.ex}`).toLocaleLowerCase('pt-BR').includes(termo));
+ lista.innerHTML='';
+ titulo.textContent=ano==='todos'?'Conteúdos de Matemática':`Matemática – ${ano}`;
+ contador.textContent=`${itens.length} ${itens.length===1?'conteúdo':'conteúdos'}`;
+ if(!itens.length){lista.innerHTML='<p class="empty">Nenhum conteúdo encontrado. Tente outra palavra ou selecione outro ano.</p>';return}
+ itens.forEach((c,i)=>{
+  const d=document.createElement('details');d.className='topic';
+  const s=document.createElement('summary');s.textContent=`${c.g} • ${c.t}`;
+  const b=document.createElement('div');b.className='topicbody';
+  const h1=document.createElement('h4');h1.textContent='📘 Explicação';b.appendChild(h1);
+  const p=document.createElement('p');p.textContent=c.e;b.appendChild(p);
+  const h2=document.createElement('h4');h2.textContent='✏️ Exemplo resolvido';b.appendChild(h2);
+  const ex=document.createElement('div');ex.className='example';ex.textContent=c.ex;b.appendChild(ex);
+  const h3=document.createElement('h4');h3.textContent='🧠 Agora é sua vez!';b.appendChild(h3);
+  const q=document.createElement('div');q.className='exercise';q.textContent=c.q;b.appendChild(q);
+  const btn=document.createElement('button');btn.className='answer';btn.textContent='Mostrar resposta';
+  const sol=document.createElement('div');sol.className='solution';sol.textContent='Resposta: '+c.a;
+  btn.addEventListener('click',()=>{const vis=sol.style.display==='block';sol.style.display=vis?'none':'block';btn.textContent=vis?'Mostrar resposta':'Ocultar resposta'});
+  b.append(btn,sol);d.append(s,b);lista.appendChild(d);
+ });
+}
+busca.addEventListener('input',render);
+filtro.addEventListener('change',()=>{anoAtivo=filtro.value;document.querySelectorAll('.gradebtn').forEach(x=>x.classList.toggle('active',x.dataset.grade===anoAtivo));render()});
+document.querySelectorAll('.gradebtn').forEach(btn=>btn.addEventListener('click',()=>{anoAtivo=btn.dataset.grade;filtro.value=anoAtivo;document.querySelectorAll('.gradebtn').forEach(x=>x.classList.toggle('active',x===btn));render()}));
+render();
+</script>
+</body></html>
