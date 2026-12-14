@@ -44,6 +44,12 @@ aside h3{margin:0 0 10px;color:var(--azul)}
 .answer{margin-top:8px;border:0;background:var(--azul);color:white;border-radius:7px;padding:8px 12px;font-weight:bold;cursor:pointer}
 .answer:hover{background:#0c659e}
 .solution{display:none;margin-top:8px;font-weight:bold;color:#07552a}
+.example-detail{margin-top:10px;background:#f7fbff;border:1px solid #cfe3f3;border-radius:8px;padding:12px}
+.example-detail ol{margin:8px 0 8px 22px;padding:0}
+.example-detail li{margin:7px 0}
+.resource-box{margin-top:14px;padding:13px;background:#fff9e9;border-left:4px solid #d5a33b;border-radius:8px}
+.resource-box a{display:inline-block;margin:5px 12px 5px 0;color:#064b83;font-weight:bold}
+
 footer{margin-top:36px;background:var(--azul);color:white;text-align:center;padding:26px 16px}
 footer a{color:#d4f9df;font-weight:bold}
 .small{font-size:.9rem;color:#526a7d}
@@ -201,6 +207,29 @@ function imprimirGabarito(c,atividades){
  const respostas=atividades.map((item,i)=>`<div class="gabarito"><strong>${i+1}.</strong> ${escaparHTML(item.a)}</div>`).join('');
  abrirImpressao(`<h1>MATEMÁTICA FUNDAMENTAL</h1><h2>Gabarito do professor — ${escaparHTML(c.t)}</h2><p>Colégio Estadual José Luiz Gori — ${escaparHTML(c.g)}</p>${respostas}`, 'Gabarito do professor');
 }
+
+function detalharResolucao(texto){
+ const partes=String(texto).replace(/\\s+/g,' ').trim().split(/(?<=[.;])\\s+/).filter(Boolean);
+ const ol=document.createElement('ol');
+ partes.forEach((parte,i)=>{const li=document.createElement('li');li.textContent=parte;ol.appendChild(li);});
+ const wrap=document.createElement('div');wrap.className='example-detail';
+ const intro=document.createElement('p');intro.textContent='Acompanhe a resolução em sequência. Leia cada etapa, observe a operação e confira como chegamos ao resultado.';wrap.appendChild(intro);wrap.appendChild(ol);
+ const note=document.createElement('p');note.innerHTML='<strong>Dica de estudo:</strong> copie os passos no caderno e tente refazer a conta sem olhar. No final, confira se a resposta tem unidade de medida ou representa o que o problema pediu.';wrap.appendChild(note);
+ return wrap;
+}
+function adicionarApoio(b,c){
+ const box=document.createElement('div');box.className='resource-box';
+ const titulo=document.createElement('strong');titulo.textContent='🌐 Para estudar mais — sites e videoaulas';box.appendChild(titulo);
+ const p=document.createElement('p');p.textContent='Use estes materiais como complemento. Os links do YouTube abrem uma pesquisa pelo assunto e permitem escolher a aula mais adequada.';box.appendChild(p);
+ const links=[
+  ['Khan Academy — aulas e exercícios','https://pt.khanacademy.org/math'],
+  ['Portal da Matemática OBMEP — teoria, vídeos e exercícios resolvidos','https://portaldaobmep.impa.br/index.php/site/index?a=1'],
+  ['Gis com Giz — videoaulas por ano','https://giscomgiz.com.br/video-aulas/'],
+  ['YouTube — buscar este conteúdo','https://www.youtube.com/results?search_query='+encodeURIComponent('matemática '+c.g+' '+c.t+' aula passo a passo')]
+ ];
+ links.forEach(([label,url])=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;box.appendChild(a);});
+ b.appendChild(box);
+}
 function render(){
  const termo=busca.value.trim().toLocaleLowerCase('pt-BR');
  const ano=filtro.value==='todos'?anoAtivo:filtro.value;
@@ -216,9 +245,10 @@ function render(){
   const h1=document.createElement('h4');h1.textContent='📘 Explicação';b.appendChild(h1);
   const p=document.createElement('p');p.textContent=c.e;b.appendChild(p);
   const h2=document.createElement('h4');h2.textContent='✏️ Exemplo resolvido 1';b.appendChild(h2);
-  const ex=document.createElement('div');ex.className='example';ex.textContent=c.ex;b.appendChild(ex);
+  const ex=document.createElement('div');ex.className='example';ex.textContent=c.ex;b.appendChild(ex);b.appendChild(detalharResolucao(c.ex));
   const extra=ampliacoes[c.g+'|'+c.t];
-  if(extra){const hExtra=document.createElement('h4');hExtra.textContent='🧩 Exemplo resolvido 2 — passo a passo';b.appendChild(hExtra);const ex2=document.createElement('div');ex2.className='example';ex2.textContent=extra[0];b.appendChild(ex2);}
+  if(extra){const hExtra=document.createElement('h4');hExtra.textContent='🧩 Exemplo resolvido 2 — passo a passo';b.appendChild(hExtra);const ex2=document.createElement('div');ex2.className='example';ex2.textContent=extra[0];b.appendChild(ex2);b.appendChild(detalharResolucao(extra[0]));}
+  adicionarApoio(b,c);
   const h3=document.createElement('h4');h3.textContent='🧠 Lista de exercícios — tente antes de conferir';b.appendChild(h3);
   const areaImpressao=document.createElement('div');areaImpressao.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:12px 0';
   const atividades=[{q:c.q,a:c.a},...(extra?extra[1].map(item=>{const p=item.split('|');return {q:p[0],a:p.slice(1).join('|')}}):[])];
