@@ -177,6 +177,30 @@ const ampliacoes = {"6º ano|Sistema de numeração decimal":["No número 52.406
 
 const lista=document.getElementById('lista'), busca=document.getElementById('busca'), filtro=document.getElementById('filtro'), contador=document.getElementById('contador'), titulo=document.getElementById('tituloLista');
 let anoAtivo='todos';
+
+function escaparHTML(valor){return String(valor).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function abrirImpressao(conteudo,tituloFolha){
+ const janela=window.open('','_blank');
+ if(!janela){alert('Permita janelas pop-up para imprimir a atividade.');return;}
+ janela.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${escaparHTML(tituloFolha)}</title><style>
+ body{font-family:Arial,sans-serif;color:#111;margin:25mm 18mm;line-height:1.5}
+ h1{font-size:20px;text-align:center;margin-bottom:4px}h2{font-size:16px;margin-top:24px}
+ .identificacao{margin:22px 0 28px;border-bottom:1px solid #555;padding-bottom:12px}
+ .questao{margin:20px 0 28px;page-break-inside:avoid}
+ .linha{height:28px;border-bottom:1px solid #aaa;margin-top:8px}
+ .gabarito{margin:12px 0;padding:8px;border-bottom:1px solid #ddd}
+ @media print{button{display:none}}
+ </style></head><body>${conteudo}<script>window.onload=()=>window.print();<\/script></body></html>`);
+ janela.document.close();
+}
+function imprimirLista(c,atividades){
+ const questoes=atividades.map((item,i)=>`<div class="questao"><strong>${i+1}. ${escaparHTML(item.q)}</strong><div class="linha"></div><div class="linha"></div></div>`).join('');
+ abrirImpressao(`<h1>MATEMÁTICA FUNDAMENTAL</h1><h2>Lista de exercícios — ${escaparHTML(c.t)}</h2><div class="identificacao">Colégio Estadual José Luiz Gori — Professor Márcio Alves<br>Ano: ${escaparHTML(c.g)} &nbsp; Nome: __________________________________ Turma: ______ Data: ___/___/_____</div>${questoes}`, 'Lista de exercícios');
+}
+function imprimirGabarito(c,atividades){
+ const respostas=atividades.map((item,i)=>`<div class="gabarito"><strong>${i+1}.</strong> ${escaparHTML(item.a)}</div>`).join('');
+ abrirImpressao(`<h1>MATEMÁTICA FUNDAMENTAL</h1><h2>Gabarito do professor — ${escaparHTML(c.t)}</h2><p>Colégio Estadual José Luiz Gori — ${escaparHTML(c.g)}</p>${respostas}`, 'Gabarito do professor');
+}
 function render(){
  const termo=busca.value.trim().toLocaleLowerCase('pt-BR');
  const ano=filtro.value==='todos'?anoAtivo:filtro.value;
@@ -196,7 +220,11 @@ function render(){
   const extra=ampliacoes[c.g+'|'+c.t];
   if(extra){const hExtra=document.createElement('h4');hExtra.textContent='🧩 Exemplo resolvido 2 — passo a passo';b.appendChild(hExtra);const ex2=document.createElement('div');ex2.className='example';ex2.textContent=extra[0];b.appendChild(ex2);}
   const h3=document.createElement('h4');h3.textContent='🧠 Lista de exercícios — tente antes de conferir';b.appendChild(h3);
+  const areaImpressao=document.createElement('div');areaImpressao.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:12px 0';
   const atividades=[{q:c.q,a:c.a},...(extra?extra[1].map(item=>{const p=item.split('|');return {q:p[0],a:p.slice(1).join('|')}}):[])];
+  const imprimir=document.createElement('button');imprimir.className='answer';imprimir.textContent='🖨️ Imprimir lista';imprimir.addEventListener('click',()=>imprimirLista(c,atividades));
+  const gabarito=document.createElement('button');gabarito.className='answer';gabarito.style.background='#287344';gabarito.textContent='📄 Imprimir gabarito';gabarito.addEventListener('click',()=>imprimirGabarito(c,atividades));
+  areaImpressao.append(imprimir,gabarito);b.appendChild(areaImpressao);
   atividades.forEach((item,n)=>{const card=document.createElement('div');card.className='exercise';card.style.margin='9px 0';const pergunta=document.createElement('strong');pergunta.textContent='Questão '+(n+1)+': '+item.q;card.appendChild(pergunta);const btn=document.createElement('button');btn.className='answer';btn.textContent='Mostrar resolução / resposta';const sol=document.createElement('div');sol.className='solution';sol.style.whiteSpace='pre-wrap';sol.textContent='Resposta: '+item.a;btn.addEventListener('click',()=>{const vis=sol.style.display==='block';sol.style.display=vis?'none':'block';btn.textContent=vis?'Mostrar resolução / resposta':'Ocultar resposta'});card.append(btn,sol);b.appendChild(card);});
   d.append(s,b);lista.appendChild(d);
  });
